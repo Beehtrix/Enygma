@@ -112,6 +112,9 @@ start relayer "$ROOT/relayer" env \
     RELAYER_FEE_SPEND_PRIVATE_KEY=123456789 \
     RELAYER_MIN_FEE=1 \
     RELAYER_FEE_NOTES_PATH="$FEE_NOTES" \
+    # TagRegistry is unused for shield payments (those settle over the tag
+    # channel), but /relay/tag still publishes non-payment messages (dummy
+    # tags) through it, so the address stays configured.
     RELAYER_TAG_REGISTRY_ADDR="$(receipt_addr TagRegistry)" \
     RELAYER_TAG_CHANNEL_REGISTRY_ADDR="$(receipt_addr TagChannelRegistry)" \
     "$BIN_DIR/relayer"
